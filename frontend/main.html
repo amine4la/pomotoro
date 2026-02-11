@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PomoToro</title>
+    <link rel="stylesheet" href="main.css" />
+    <script src="timerLogic.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <!--Welcome text displayed at top-->
+    <div class="welcome">Welcome to PomoToro</div>
+
+    <!--Main page layout wrapper-->
+    <div class="container">
+      <div class="instruction">
+        <div class="instruction-txt">
+          <!--Section for instructions-->
+          <h1 class="instruction-title">How to Use:</h1>
+          <p class="instruction-desc">
+            Enter your total session time, along with the length of each focus
+            block and break.
+            <br />
+            <br />
+            When you are done, click Start to move to the next page.
+            <br /><br />
+            There you will be able to customize your session. For any questions
+            or suggestions, contact
+            <a class="email" href="mailto:amine04@my.yorku.ca">
+              <span class="email-icon1"></span>amine04@my.yorku.ca</a
+            >
+            or
+            <a class="email2" href="mailto:lyangk@my.yorku.ca">
+              <span class="email-icon2"></span>lyangk@my.yorku.ca</a
+            >
+          </p>
+
+          <!--Github link for project source code-->
+          <p class="github">
+            Visit our
+            <a
+              href="https://github.com/amine4la/pomotoro"
+              target="_blank"
+              class="github-link"
+            >
+              <span class="github-word">GitHub</span></a
+            >
+            to view the feature roadmap and learn how we made this.
+          </p>
+        </div>
+      </div>
+
+      <!--Form input section for timer-->
+      <div class="form">
+        <div class="info">
+          <!-- Total Focus Time -->
+          <div class="total-time">
+            <label>Session Length</label>
+          </div>
+
+          <div class="time-inputs">
+            <div class="hour">
+              <button id="hourMinus">−</button>
+              <input
+                class="value"
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="0"
+                step="1"
+                value="2"
+              />
+              <button id="hourPlus">+</button>
+              <p>Hrs</p>
+            </div>
+
+            <div class="mins">
+              <button id="minMinus">−</button>
+              <input
+                class="value"
+                type="number"
+                id="minutes"
+                name="minutes"
+                value="10"
+                min="0"
+                max="60"
+                step="5"
+              />
+              <button id="minPlus">+</button>
+              <p>Mns</p>
+            </div>
+          </div>
+          <br />
+
+          <!-- Study Slider -->
+          <div class="slider-container">
+            <label for="singleStudyLength"
+              >How long do you want each study block to be?
+              <span id="studyLabel">5</span> min
+            </label>
+            <input
+              type="range"
+              id="singleStudyLength"
+              min="1"
+              max="30"
+              step="5"
+              value="12"
+            />
+          </div>
+
+          <!-- Break Slider -->
+          <div class="slider-container">
+            <label for="breakLength"
+              >How long do you want your breaks to be?:
+              <span id="breakLabel">5</span> min
+            </label>
+            <input
+              type="range"
+              id="breakLength"
+              min="1"
+              max="30"
+              step="5"
+              value="12"
+            />
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <div class="start-btn" id="start-btn">Start</div>
+      </div>
+    </div>
+  </body>
+</html>

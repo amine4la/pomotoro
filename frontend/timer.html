@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<head>
+  <meta charset="" UTF-8 />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PomoToro</title>
+  <link rel="stylesheet" href="timer.css" />
+
+  <script src="timer.js" defer></script>
+    <script src="timerTracking.js" defer></script>
+
+</head>
+
+<body>
+
+  <!--Navigation Bar-->
+  <div id="toggle-btn">☰</div>
+  <div class="navbar hidden">
+    <a href="main.html">Home</a>
+    <a id="background-btn">Background</a>
+    <a id="audio-btn">Audio</a>
+  </div>
+
+  <!--Backgrounds Modal-->
+  <div id="background" class="background">
+    <div class="bg-content">
+      <span id="close-background" class="close-btn">&times;</span>
+
+      <h2>Change Background</h2>
+
+      <div class="bg-cont">
+        <div class="bg1 bg"></div>
+        <div class="bg2 bg"></div>
+        <div class="bg3 bg"></div>
+        <div class="bg4 bg"></div>
+        <div class="bg5 bg"></div>
+        <div class="bg6 bg"></div>
+        <div class="bg7 bg"></div>
+        <div class="bg8 bg"></div>
+        <div class="bg9 bg"></div>
+        <div class="bg10 bg"></div>
+        <div class="bg11 bg"></div>
+        <div class="bg12 bg"></div>
+      </div>
+    
+      <div class="done-cont">
+        <div class="done">Done</div>
+      </div>
+    </div>
+  </div>
+
+  <!--Audio Modal-->
+  <div id="audio" class="audio">
+    <div class="audio-content">
+      <span id="close-audio" class="close-btn">&times;</span>
+      <h2>Audio controls</h2>
+
+    <div class="amb-mus">
+    <!--Ambience Adjustments-->
+    <div class="ambcont">
+      <h3>Ambience</h3>
+      <div class="ambDrop">
+        <button class="ambbtn" id="ambBtn" onclick="toggleDropdown('ambDropdown')">Click Here</button>
+        <div class="ambience-content" id="ambDropdown">
+          <a href="#" onclick="playAudio('ambience/Bonfire.mp3', 'ambPlayer', 'Bonfire', 'ambBtn')">Bonfire</a>
+          <a href="#" onclick="playAudio('ambience/Rain.mp3', 'ambPlayer', 'Rain', 'ambBtn')">Rain</a>
+          <a href="#" onclick="playAudio('ambience/White Noise.mp3', 'ambPlayer', 'White Noise', 'ambBtn')">White Noise</a>
+        </div>
+      </div>
+      <audio id="ambPlayer" controls loop></audio>
+    </div>
+    
+
+    <!--Music Adjustments -->
+    <div class="muscont">
+      <h3>Music</h3>
+      <div class="musDrop">
+        <button class="musbtn" id="musBtn" onclick="toggleDropdown('musDropdown')">Click Here</button>
+        <div class="music-content" id="musDropdown">
+          <a href="#" onclick="playAudio('music/KDS.mp3', 'musPlayer', 'Kikis Delivery Service', 'musBtn')">Kiki's Delivery Service</a>
+          <a href="#" onclick="playAudio('music/PTC.mp3', 'musPlayer', 'Ponyo', 'musBtn')">Ponyo</a>
+          <a href="#" onclick="playAudio('music/PM.mp3', 'musPlayer', 'Princess Mononoke', 'musBtn')">Princess Mononoke</a>
+        </div>
+      </div>
+      <audio id="musPlayer" controls loop></audio>
+    </div>
+    </div>
+
+    <!--Youtube Link-->
+    <div class="youtube-cont">
+      <h3>Play Youtube Music</h3>
+      <input type="text" id="youtube-link" placeholder="Paste YouTube link here" />
+      <button onclick="playYouTube()">Play</button>
+      
+      <div class="youtube-player">
+        <iframe id="youtubePlayer"  
+            src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  
+    <!--Done and Close button-->
+    <div class="done-cont">
+      <div class="done" onclick="closeModal()">Done</div>
+    </div>
+    </div>
+  </div>
+</div>
+
+  <!--To-Do List-->
+  <div class="to-do">
+    <h3>To-Do List</h3>
+    <ul id="todo-list"></ul>
+
+    <div class="add-task">
+      <input type="text" id="new-task" placeholder="New task. . .">
+      <button id="add-btn">Add</button>
+    </div>
+  </div>
+ 
+  <!--Timer-->
+  
+  <div class="whole-container">
+    <div class="timer-container">
+
+      <div class="overallTimer activeTimer" id="timeMain">
+        <p id="overallTime"></p>
+      </div>
+      <div class="innerTimer">
+      <div class="focus"> 
+        <h2>Focus</h2>
+        <p id="studyTime"></p>
+        <p id="seconds"></p>
+      </div>
+    
+      <div class="break"> 
+        <h2>Break</h2>
+        <p id="breakTime"></p> 
+        <p id="seconds"></p>
+      </div>
+
+      </div>
+    </div>
+
+    <div class="button-cont">
+      <button id="start">Start</button>
+    </div>
+  </div>
+
+</div>
+</body>

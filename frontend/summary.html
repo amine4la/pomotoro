@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="summary.js"></script>
+    <link href="summary.css" rel="stylesheet" />
+    <title>Summary</title>
+  </head>
+  <body>
+    <!-- Summary Popup -->
+    <div class="summaryPopup" id="summaryPopup">
+      <div class="summaryBox">
+        <h2>Study Session Done!</h2>
+        <div class="divider"></div>
+        <div class="data">
+          <p class="summary-item"><span id="startTime">--</span></p>
+          <p class="summary-item"><span id="timeStudied">--</span></p>
+          <p class="summary-item"><span id="breakCount">--</span></p>
+        </div>
+        <div class="divider"></div>
+        <div class="completedTasks">
+          <p id="noTask">
+            No tasks to view here :D Make sure to take advantage of the To-Do
+            List next time!
+          </p>
+        </div>
+
+        <div class="summary-actions">
+          <div class="divider"></div>
+          <button id="restartBtn">New Study Session?</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,605 @@
+html {
+  background-color: transparent;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Toggle button (top-left corner) */
+#toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background-color: white;
+  color: black;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 7;
+  font-size: 20px;
+  user-select: none;
+}
+#toggle-btn:hover {
+  background-color: #81a171;
+  color: white;
+}
+/* Navbar styling */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 100%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 60px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Hidden state */
+.navbar.hidden {
+  transform: translateX(-100%);
+}
+
+/* Navbar links */
+.navbar a {
+  color: black;
+  text-decoration: none;
+  padding: 15px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background 0.3s;
+}
+
+.navbar a:hover {
+  background-color: #555;
+}
+
+/* To do list */
+.to-do {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: white;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 20%;
+  text-align: center;
+}
+
+.to-do ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.to-do li {
+  font-weight: normal;
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.to-do input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-task {
+  margin-top: 10px;
+  display: flex;
+  gap: 5px;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 5px;
+  border: none;
+  border-radius: 4px;
+  width: 15%;
+}
+
+.add-task button {
+  background-color: white;
+  color: #81a171;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Position the center box */
+.whole-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Focus & Break side by side */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.innerTimer {
+  display: flex;
+  gap: 20px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+/* Focus and Break boxes */
+.focus,
+.break {
+  text-align: center;
+  background-color: #e7eee4;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+}
+
+/* Buttons below */
+.button-cont {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.button-cont button {
+  background-color: #81a171;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 90px;
+  transition: background 0.3s;
+}
+
+.button-cont button:hover {
+  background-color: #6b8a5e;
+  opacity: 90%;
+  transform: scale(1.02);
+}
+
+/* Background Modal (To change Background) */
+.background,
+.audio {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 30;
+}
+
+.bg-content,
+.audio-content {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 10px;
+  width: 550px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  max-height: 500px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Background and it's images */
+.bg-content {
+  position: relative;
+  max-height: 500px;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bg-content::-webkit-scrollbar {
+  display: none;
+}
+
+.bg-cont {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bg-cont div {
+  flex: 0 1 calc(33.333% - 10px);
+  height: 150px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Set images for each box */
+.bg {
+  aspect-ratio: 16 / 9;
+  width: 250px;
+  cursor: pointer;
+}
+
+.bg1 {
+  background-image: url("background/bg1.jpg");
+}
+.bg2 {
+  background-image: url("background/bg2.jpg");
+}
+.bg3 {
+  background-image: url("background/bg3.jpg");
+}
+.bg4 {
+  background-image: url("background/bg4.jpg");
+}
+.bg5 {
+  background-image: url("background/bg5.jpg");
+}
+.bg6 {
+  background-image: url("background/bg6.jpg");
+}
+.bg7 {
+  background-image: url("background/bg7.jpg");
+}
+.bg8 {
+  background-image: url("background/bg8.jpg");
+}
+.bg9 {
+  background-image: url("background/bg9.jpg");
+}
+.bg10 {
+  background-image: url("background/bg10.jpg");
+}
+.bg11 {
+  background-image: url("background/bg11.jpg");
+}
+.bg12 {
+  background-image: url("background/bg12.jpg");
+}
+
+.done {
+  position: sticky;
+  bottom: 10px;
+  display: inline-block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.done-cont {
+  position: sticky;
+  background-color: white;
+  width: 100%;
+  position: sticky;
+  display: flex;
+  justify-content: center;
+  z-index: 20;
+}
+
+/* Audio Modal*/
+
+/* Audio Modal Container */
+.audio {
+  display: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 30;
+}
+
+.audio-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Audio Modal Content */
+.audio-content {
+  display: flex;
+  flex-direction: column;
+  width: 700px;
+  max-height: 500px;
+  height: 500px;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+/* Audio Sections (Ambience + Music) */
+.audio-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+}
+
+/* Ambience and Music Containers */
+.ambcont,
+.muscont {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Audio Bars */
+.ambcont audio,
+.muscont audio {
+  width: 100%;
+  max-width: 250px;
+}
+
+/* Dropdown Buttons */
+.musbtn,
+.ambbtn {
+  background-color: #81a171;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.musbtn:hover,
+.ambbtn:hover {
+  background-color: #6b8a5e;
+}
+
+/* Dropdown Wrappers */
+.musDrop,
+.ambDrop {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Menus */
+.music-content,
+.ambience-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 35;
+}
+
+/* Links inside dropdowns */
+.music-content a,
+.ambience-content a {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: black;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.music-content a:hover,
+.ambience-content a:hover {
+  background-color: #ddd;
+}
+
+/* Show dropdown when active */
+.show {
+  display: block;
+}
+
+.amb-mus {
+  display: flex;
+  justify-content: space-between;
+}
+
+.youtube-cont {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5px;
+  margin-bottom: 0;
+  gap: 5px;
+}
+
+.youtube-cont input {
+  width: 80%;
+  padding: 4px 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.youtube-cont button {
+  padding: 4px 6px;
+  margin-top: 5px;
+  background-color: #81a171;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.youtube-cont button:hover {
+  background-color: #6b8a5e;
+}
+
+.youtube-player iframe {
+  background-color: #ccc;
+  width: 220px;
+  height: 100px;
+  margin-top: 3px;
+  margin-bottom: 0;
+  border-radius: 8px;
+  display: block;
+}
+
+#youtubePlayer {
+  width: 300px;
+  height: 170px;
+}
+
+/* Done Button */
+.done-cont {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.done {
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.done:hover {
+  background-color: #555;
+  transform: scale(1.02);
+}
+
+#ambPlayer,
+#musPlayer {
+  width: 300px;
+}
+/* For accessibility, for better looks as the background can make it hard to read*/
+.focus,
+.break,
+.to-do,
+.navbar,
+#toggle-btn {
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+/* Main overall timer styling */
+.activeTimer {
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  font-size: 22px;
+  padding: 16px 26px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.45);
+  color: #1e2a36;
+}
+.blueHue {
+  color: #5ba6e6; /* soft brighter blue */
+  font-weight: 600; /* subtle weight boost */
+  margin: 0 2px; /* fixes cramping */
+  letter-spacing: 0.5px; /* prevents smushed digits */
+  filter: drop-shadow(0 0 2px rgba(90, 150, 200, 0.2)); /* soft glow */
+}
+
+.activeTimer:hover {
+  transform: scale(1.02);
+}
+.focus h2 {
+  color: #4a3a2a;
+}
+
+.focus p {
+  color: #5c4b3a;
+}
+.break h2 {
+  color: #3f553c;
+}
+
+.break p {
+  color: #506b4f;
+}
+.activePhase {
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+
+  transform: scale(1.05);
+  transition: background-color 0.25s ease, border 0.25s ease,
+    transform 0.25s ease;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  font-weight: 700;
+}
+
+.timerActiveBg {
+  animation: innerGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes innerGlow {
+  0% {
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    background-color: rgba(230, 245, 255, 0.55);
+  }
+  100% {
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+}

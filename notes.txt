@@ -1,0 +1,10 @@
+To start server
+    - cd pomotoro
+    - cd backend
+    - node server.js
+
+To Run vitest
+    - npx vitest runs
+
+Things to Keep In Mind
+    - The audio files may be corrupt due to it being zipped
